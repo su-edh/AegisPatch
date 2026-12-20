@@ -1,12 +1,15 @@
-// agents/main.ts
-// Entry point to kick off both agents.
-
+import fs from 'fs';
+import path from 'path';
 import { run as runScanner } from './scanner-agent';
 import { run as runFixer } from './fixer-agent';
 
 (async () => {
-  // Start ScannerAgent: loads previous state and runs or resumes scan
-  const findings = await runScanner();
-  // Start FixerAgent: loads previous state and works on open findings
+  const requestedPath = process.argv[2] || process.env.TARGET_REPO_PATH || process.cwd();
+  const targetRepoPath = path.resolve(requestedPath);
+  if (!fs.existsSync(targetRepoPath) || !fs.statSync(targetRepoPath).isDirectory()) {
+    throw new Error(`Target repository directory does not exist: ${targetRepoPath}`);
+  }
+
+  const findings = await runScanner(targetRepoPath);
   await runFixer(findings);
 })();

@@ -6,11 +6,13 @@
    
    npm install
 
-2. Configure required environment variables
+2. Configure the target repository and any required environment variables
    
    cp .env.example .env
    
-   (Edit the .env file as needed)
+   Set `TARGET_REPO_PATH` in `.env` to the local repository directory. For example:
+
+   `TARGET_REPO_PATH=/Users/your-name/workspace/my-target`
 
 3. Compile the TypeScript agents:
    
@@ -19,6 +21,12 @@
 4. Run the agents:
    
    node dist/agents/main.js
+
+   Or pass a target path directly (this overrides `TARGET_REPO_PATH`):
+
+   `npm start -- "/path/to/target-repository"`
+
+The scanner runs `npm audit --json` for each `package.json` it finds and checks JavaScript/TypeScript files for `eval(`. It skips `.git`, `node_modules`, and build output directories. `npm audit` requires network access. The fixer and PR creation are still stubs; they do not modify the target repository or open a real PR.
 
 ## Project Structure
 - `/agents/`: TypeScript source files for the agents

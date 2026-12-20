@@ -1,20 +1,22 @@
 {
-  "name": "my-night-shift2",
+  "name": "AegisPatchs-agent",
   "version": "1.0.0",
   "description": "",
   "main": "dist/agents/main.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/agents/main.js"
+    "start": "node --env-file-if-exists=.env dist/agents/main.js"
   },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "node-fetch": "^3.3.2",
     "@future-agi/omega-core": "^1.7.0",
     "@future-agi/omega-memory": "^1.7.0",
     "@future-agi/omega-sdk": "^1.7.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^5.0.0"
   }
 }
